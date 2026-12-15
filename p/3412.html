@@ -83,13 +83,13 @@
                         
                             <a href="/tags/%E7%BD%91%E7%9B%98/" style="font-size: 0.8rem; color: #d3d3d3">网盘<sup>5</sup></a>
                         
-                            <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 0.8rem; color: #d3d3d3">图床<sup>1</sup></a>
+                            <a href="/tags/ZeroTier/" style="font-size: 0.8rem; color: #d3d3d3">ZeroTier<sup>2</sup></a>
                         
                             <a href="/tags/OneDrive/" style="font-size: 0.8rem; color: #d3d3d3">OneDrive<sup>5</sup></a>
                         
-                            <a href="/tags/ZeroTier/" style="font-size: 0.8rem; color: #d3d3d3">ZeroTier<sup>2</sup></a>
-                        
                             <a href="/tags/Alist/" style="font-size: 0.8rem; color: #d3d3d3">Alist<sup>1</sup></a>
+                        
+                            <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 0.8rem; color: #d3d3d3">图床<sup>1</sup></a>
                         
                             <a href="/tags/SSH/" style="font-size: 0.8rem; color: #d3d3d3">SSH<sup>1</sup></a>
                         
@@ -254,19 +254,19 @@
                         <sup>5</sup>
                     </a>
                 
-                    <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 1em; color: #d3d3d3">图床
-                        <sup>1</sup>
+                    <a href="/tags/ZeroTier/" style="font-size: 1em; color: #d3d3d3">ZeroTier
+                        <sup>2</sup>
                     </a>
                 
                     <a href="/tags/OneDrive/" style="font-size: 1em; color: #d3d3d3">OneDrive
                         <sup>5</sup>
                     </a>
                 
-                    <a href="/tags/ZeroTier/" style="font-size: 1em; color: #d3d3d3">ZeroTier
-                        <sup>2</sup>
+                    <a href="/tags/Alist/" style="font-size: 1em; color: #d3d3d3">Alist
+                        <sup>1</sup>
                     </a>
                 
-                    <a href="/tags/Alist/" style="font-size: 1em; color: #d3d3d3">Alist
+                    <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 1em; color: #d3d3d3">图床
                         <sup>1</sup>
                     </a>
                 
@@ -457,7 +457,7 @@
 <p>如果你的机器没有公网IP，这里推荐 zerotier 内网穿透。</p>
 <h1 id="目录文件介绍："><a href="#目录文件介绍：" class="headerlink" title="目录文件介绍："></a>目录文件介绍：</h1><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> firmware           macos协议文件</span><br><span class="line"><span class="bullet">-</span> docker-compose.yml docker启动文件</span><br><span class="line"><span class="bullet">-</span> Dockerfile         docker启动文件</span><br><span class="line"><span class="bullet">-</span> ESP.qcow2          boot启动文件</span><br><span class="line"><span class="bullet">-</span> headless.sh        环境启动文件</span><br><span class="line"><span class="bullet">-</span> MyDisk.qcow2       macos硬盘储存</span><br><span class="line"><span class="bullet">-</span> BaseSystem.img     macos镜像文件</span><br></pre></td></tr></table></figure>
 <h1 id="进阶教程："><a href="#进阶教程：" class="headerlink" title="进阶教程："></a>进阶教程：</h1><p>第一次启动后的镜像约为 18.8G ，你也可以使用指令创建新的macos硬盘储存 64G</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qemu-img create -f qcow2 MyDisk.qcow2 64G</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qemu-img create <span class="attr">-f</span> qcow2 MyDisk.qcow2 64G</span><br></pre></td></tr></table></figure>
 
 <p>然后进系统，格式化(擦除)这个硬盘，重新释放安装macos镜像文件。</p>
 <p>本仓库内容参考：</p>
@@ -468,7 +468,7 @@
 </ul>
 <p>你也可以 <code>git clone macOS-Simple-KVM</code> 后 手动构建其他Macos镜像：</p>
 <p>参数：<code>--high-sierra</code>  <code>--mojave</code>  <code>--catalina</code> 例：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./jumpstart.sh --mojave</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./jumpstart.sh <span class="attr">--mojave</span></span><br></pre></td></tr></table></figure>
 
 <p>本仓库永久链接：<a target="_blank" rel="noopener" href="https://pigeonpig-my.sharepoint.com/:f:/g/personal/drive_pigeonpig_onmicrosoft_com/EvVTi8ryKTZHju-LGrWlgGABSjTgKj7KPRmmhOJ2jqSViw?e=iu4eq3">https://pigeonpig-my.sharepoint.com/:f:/g/personal/drive_pigeonpig_onmicrosoft_com/EvVTi8ryKTZHju-LGrWlgGABSjTgKj7KPRmmhOJ2jqSViw?e=iu4eq3</a></p>
 <p>理论永久链接：<a target="_blank" rel="noopener" href="https://alist.learnonly.xyz/!Macos">https://alist.learnonly.xyz/!Macos</a></p>

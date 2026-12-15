@@ -83,13 +83,13 @@
                         
                             <a href="/tags/%E7%BD%91%E7%9B%98/" style="font-size: 0.8rem; color: #d3d3d3">网盘<sup>5</sup></a>
                         
-                            <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 0.8rem; color: #d3d3d3">图床<sup>1</sup></a>
+                            <a href="/tags/ZeroTier/" style="font-size: 0.8rem; color: #d3d3d3">ZeroTier<sup>2</sup></a>
                         
                             <a href="/tags/OneDrive/" style="font-size: 0.8rem; color: #d3d3d3">OneDrive<sup>5</sup></a>
                         
-                            <a href="/tags/ZeroTier/" style="font-size: 0.8rem; color: #d3d3d3">ZeroTier<sup>2</sup></a>
-                        
                             <a href="/tags/Alist/" style="font-size: 0.8rem; color: #d3d3d3">Alist<sup>1</sup></a>
+                        
+                            <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 0.8rem; color: #d3d3d3">图床<sup>1</sup></a>
                         
                             <a href="/tags/SSH/" style="font-size: 0.8rem; color: #d3d3d3">SSH<sup>1</sup></a>
                         
@@ -254,19 +254,19 @@
                         <sup>5</sup>
                     </a>
                 
-                    <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 1em; color: #d3d3d3">图床
-                        <sup>1</sup>
+                    <a href="/tags/ZeroTier/" style="font-size: 1em; color: #d3d3d3">ZeroTier
+                        <sup>2</sup>
                     </a>
                 
                     <a href="/tags/OneDrive/" style="font-size: 1em; color: #d3d3d3">OneDrive
                         <sup>5</sup>
                     </a>
                 
-                    <a href="/tags/ZeroTier/" style="font-size: 1em; color: #d3d3d3">ZeroTier
-                        <sup>2</sup>
+                    <a href="/tags/Alist/" style="font-size: 1em; color: #d3d3d3">Alist
+                        <sup>1</sup>
                     </a>
                 
-                    <a href="/tags/Alist/" style="font-size: 1em; color: #d3d3d3">Alist
+                    <a href="/tags/%E5%9B%BE%E5%BA%8A/" style="font-size: 1em; color: #d3d3d3">图床
                         <sup>1</sup>
                     </a>
                 
@@ -458,17 +458,17 @@
 <h1 id="开始："><a href="#开始：" class="headerlink" title="开始："></a>开始：</h1><h3 id="安装流程："><a href="#安装流程：" class="headerlink" title="安装流程："></a>安装流程：</h3><ol>
 <li>首先你需要在你的 主机(VPS等) 安装 <code>FUSE</code> 模块，这是必要的！</li>
 </ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get -y install fuse</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get <span class="attr">-y</span> install fuse</span><br></pre></td></tr></table></figure>
 
 <ol start="2">
 <li>创建两个 <code>rclone docker plugin</code> 的数据缓存文件夹（默认）</li>
 </ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> -p /var/lib/docker-plugins/rclone/config</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> -p /var/lib/docker-plugins/rclone/cache</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> <span class="attr">-p</span> /var/lib/docker-plugins/rclone/config</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">mkdir</span> <span class="attr">-p</span> /var/lib/docker-plugins/rclone/cache</span><br></pre></td></tr></table></figure>
 
 <ol start="3">
 <li>为你的docker安装插件</li>
 </ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker plugin install rclone/docker-volume-rclone:amd64 args=<span class="string">&quot;-v&quot;</span> --<span class="built_in">alias</span> rclone --grant-all-permissions</span><br><span class="line">docker plugin list <span class="comment">#查看插件列表 出现NAME=rclone:latest;ENABLED=true 说明安装并启用成功了</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker plugin install rclone/docker-volume-rclone:amd64 args=<span class="string">&quot;-v&quot;</span> <span class="attr">--alias</span> rclone <span class="attr">--grant-all-permissions</span></span><br><span class="line">docker plugin list <span class="comment">#查看插件列表 出现NAME=rclone:latest;ENABLED=true 说明安装并启用成功了</span></span><br></pre></td></tr></table></figure>
 
 <ol start="4">
 <li>你可以根据需求，更换 <code>rclone.conf</code> 及 <code>cache</code> 文件夹</li>
@@ -478,12 +478,12 @@
 <h3 id="挂载流程："><a href="#挂载流程：" class="headerlink" title="挂载流程："></a>挂载流程：</h3><h4 id="SFTP-卷挂载示例"><a href="#SFTP-卷挂载示例" class="headerlink" title="SFTP 卷挂载示例"></a>SFTP 卷挂载示例</h4><ol>
 <li>创建 <code>sftpvolume</code> 卷（ sftpvolume为储存卷名 ）</li>
 </ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker volume create sftpvolume -d rclone -o <span class="built_in">type</span>=sftp -o sftp-host=_hostname_ -o sftp-user=_username_ -o sftp-pass=_password_ -o allow-other=<span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker volume create sftpvolume <span class="attr">-d</span> rclone <span class="attr">-o</span> <span class="built_in">type</span>=sftp <span class="attr">-o</span> sftp-host=_hostname_ <span class="attr">-o</span> sftp-user=_username_ <span class="attr">-o</span> sftp-pass=_password_ <span class="attr">-o</span> allow-other=<span class="literal">true</span></span><br></pre></td></tr></table></figure>
 
 <ol start="2">
 <li>创建使用 <code>sftpvolume</code> 卷的容器</li>
 </ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker run --<span class="built_in">rm</span> -it -v sftpvolume:/mnt --workdir /mnt ubuntu:latest bash</span><br><span class="line"><span class="comment"># sftpvolume:/mnt 指的是：你SFTP中 /mnt 目录（和原版rclone是一样）</span></span><br><span class="line"><span class="comment"># --workdir /mnt 指的的：容器内部目录 /mnt</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker run <span class="attr">--rm</span> <span class="attr">-it</span> <span class="attr">-v</span> sftpvolume:/mnt <span class="attr">--workdir</span> /mnt ubuntu:latest bash</span><br><span class="line"><span class="comment"># sftpvolume:/mnt 指的是：你SFTP中 /mnt 目录（和原版rclone是一样）</span></span><br><span class="line"><span class="comment"># --workdir /mnt 指的的：容器内部目录 /mnt</span></span><br></pre></td></tr></table></figure>
 
 <p>如果一切配置正确的话，你会进入到这个新的容器。你可以输入<code>ls</code>命令查看 &#x2F;mnt 内容</p>
 <h4 id="任意网络盘挂载示例"><a href="#任意网络盘挂载示例" class="headerlink" title="任意网络盘挂载示例"></a>任意网络盘挂载示例</h4><p>*<a target="_blank" rel="noopener" href="https://rclone.org/docker/">Rclone官方示例</a> 为 Google Drive 我们这里用 Onedrive 做演示</p>
